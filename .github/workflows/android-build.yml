@@ -35,8 +35,10 @@ jobs:
           export NDK_PATH="$ANDROID_HOME/ndk"
           export COMPILE_ARCH=aarch64
           export BUILD_TYPE=debug
+          sed -i 's/-DCURL_USE_OPENSSL=OFF/-DCURL_USE_OPENSSL=OFF -DCURL_USE_LIBPSL=OFF/' make_deps.sh
           ./generate_assets.sh
           ./make_deps.sh
+          test -f deps-arm64-v8a/libogg/libogg.a
           ./make.sh -j4
       - name: Collect APK
         run: |
@@ -47,4 +49,5 @@ jobs:
         with:
           name: stk-apk
           path: apk-out/*.apk
+          if-no-files-found: error
           
